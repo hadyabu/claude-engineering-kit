@@ -2,19 +2,22 @@
 
 **Make the next correct action easier. Measure progress by fewer repeat failures and less rework.**
 
+## Retrieve prior decisions
+
+- Check the project’s required reading first. For long histories, use the index or search by subsystem, failure mode, affected paths and related IDs. Read matching entries in full, including linked corrections. Check current code and guards before reusing advice.
+- If search misses, broaden to related terms. Never infer safety from zero matches. If a required full read is infeasible, report the gap and request an approved alternative.
+
 ## Decide what deserves a lasting change
 
-- Skip harmless slips, expected test failures and style preferences. Record material, repeatable errors, including review findings that would otherwise have shipped or produced a false report.
-- Act on recurring errors, costly rework, misleading results and credible risks to users, data or permissions. For serious incidents, contain the impact, notify the owner and follow the project's reporting rules.
-
-Before committing, record material mistakes in the existing project record with cause, impact, correction, prevention and evidence. Add and verify the guard. Follow the required schema and run its validator before reporting. If blocked, keep the issue open and surface the missing safeguard. Reserve “prevented” for an executable guard observed catching the defect. Only the owner can accept residual risk.
+- Skip harmless slips and expected test failures. Record material errors, recurring failures and costly near misses. For incidents, contain harm, notify the owner and follow the reporting policy.
+- Before committing, use the existing record and required validator. Capture cause, impact, fix, prevention and evidence once. Keep missing safeguards open. Only the owner can accept residual risk.
 
 ## Fix the reason it escaped
 
 1. Identify the first wrong decision and what allowed it. Search relevant code, checks and prior decisions for the same cause.
 2. Choose the smallest durable fix. Remove the invalid state, improve a default, add a focused regression test or put an existing check directly in the normal workflow.
 3. For agent judgment errors, turn the real example into a small evaluation with a clear expected outcome. Check the result without prescribing every intermediate step.
-4. Where safe, show that the original failure is caught and a valid case still passes. If the mistake returns, find how the safeguard was missed, bypassed or ineffective and strengthen it in place.
+4. Claim prevention only after a guard catches the original failure and permits a valid case. If the mistake returns, find how the safeguard was missed, bypassed or ineffective and strengthen it in place.
 
 **Example.** Two workspaces share a port. A benchmark measures the wrong server. Make the benchmark verify the running revision before collecting results. A reminder can be skipped.
 
