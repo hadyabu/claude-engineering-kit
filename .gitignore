@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+__pycache__/
+.venv/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/engineering-review/
+.claude/skills/engineering-review/*
+!.claude/skills/engineering-review/SKILL.md
