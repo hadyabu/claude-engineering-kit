@@ -57,6 +57,7 @@ The workflow asks Claude to trace the retry, reproduce the duplicate safely, and
 | Engineering question | Guidance |
 | --- | --- |
 | How much context does this need? | [Context efficiency](lessons/context-efficiency.md) |
+| Can we resume without repeating a submission? | [Resumable work](lessons/resumable-work.md) |
 | Do we need another tool? | [Software acquisition](lessons/software-acquisition.md) |
 | What must this solve, and what should stay simple? | [System design](lessons/system-design.md) · [Clean code](lessons/clean-code.md) |
 | Where can it fail, leak data or waste work? | [Security](lessons/security.md) · [Performance](lessons/performance.md) |
