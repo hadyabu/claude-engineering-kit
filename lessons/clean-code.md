@@ -1,5 +1,7 @@
 # Clean Code from Day One
 
+Use when: implementing or refactoring logic, especially shared behavior.
+
 **Clean code lets another engineer follow an action, find the rule that controls it, diagnose a failure and change the behavior safely.**
 
 ## Before writing code

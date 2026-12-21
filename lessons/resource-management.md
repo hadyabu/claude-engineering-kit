@@ -1,5 +1,7 @@
 # Own the resource lifecycle
 
+Use when: allocating, reusing or retiring compute, storage, jobs or services.
+
 **Leave no orphaned resources. Keep only what the next user, job or recovery needs.**
 
 ## Plan before allocating
@@ -10,6 +12,7 @@
 
 ## Bound execution
 
+- Count model calls, tool output, retries and delegated work against the same task budget. Reuse valid results. Preview a representative sample before a costly batch. If measured usage is available, separate fresh input, cache reads, cache writes and output when diagnosing cost. Skip routine accounting.
 - Share one concurrency budget across agents, builds and tests. Verify port ownership. Increase parallelism only when throughput improves without sustained swapping, throttling or contention. Focus checks until inputs stabilize.
 - Register teardown before setup. Capture IDs immediately. Use automatic expiry for disposable remote resources. Bound recordings by time and size, monitor growth and verify exit. Incomplete measurements are inconclusive.
 - Isolate test databases by run or worker. Prefer temporary storage, migrations and synthetic seeds. Track volumes separately from containers. Keep production data out of local tests.

@@ -20,11 +20,15 @@ def read(path):
 
 workflow = read(root / "CLAUDE.md")
 require("lessons/" in workflow and "recurs" in workflow, "Missing recursive discovery")
+require("Use when:" in workflow and "Read each trusted lesson in full" not in workflow,
+        "Expected selective lesson discovery")
 files = sorted(lessons.rglob("*.md"))
 require(files, "No lessons found")
 for path in files:
     require(path.resolve().is_relative_to(lessons), f"Outside lessons: {path}")
-    require(read(path).startswith("# "), f"Missing title: {path}")
+    header = read(path).splitlines()[:3]
+    require(len(header) == 3 and header[0].startswith("# ")
+            and re.fullmatch(r"Use when: \S.*", header[2]), f"Missing title or trigger: {path}")
     require(path.name not in workflow, f"Hardcoded lesson: {path.name}")
 
 parts = read(skill).split("---\n", 2)

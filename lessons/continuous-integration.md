@@ -1,5 +1,7 @@
 # Continuous Integration Without Wasted Runs
 
+Use when: planning pushes, selecting checks or handling CI failures.
+
 **When authorized, commit in small steps and push coherent changes for feedback. Every CI run should answer a specific question.**
 
 ## When to run checks

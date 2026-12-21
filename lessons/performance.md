@@ -1,5 +1,7 @@
 # Build for Performance from Day One
 
+Use when: designing runtime work or diagnosing latency, rendering or throughput.
+
 **Before implementing a feature, define what triggers work, who owns it, and when it stops.**
 
 ## Before coding

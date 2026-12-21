@@ -1,5 +1,7 @@
 # Secure every entry point
 
+Use when: entry points, data access, permissions, incidents, releases or audit scope change.
+
 **Before shipping a new or changed route, action, webhook, job or privileged command, record the decision in the existing review.** Who can act on which object? Which fields cross the boundary? What limits abuse and cost? If dependencies fail, what stops the action, who sees the failure and how soon?
 
 **Model the boundary first.** Identify actors, assets, trust boundaries and rules that must always hold. Check them against the code, including handoffs between services and the full grant, use, revocation and deletion lifecycle. Flag stale assumptions. Reuse the project’s threat model where available.

@@ -1,5 +1,7 @@
 # Design for the Task and the Screen
 
+Use when: designing or changing an interface, layout or interaction.
+
 **For a new screen or redesign, name the user, the decision they need to make and the next action. Sketch the narrow and wide layouts with real content.**
 
 ## Give the product a recognizable identity

@@ -1,5 +1,7 @@
 # Design the System Around the Project Goal
 
+Use when: choosing architecture, boundaries, storage or scaling strategies.
+
 **Choose the simplest design that meets the project’s requirements and leaves a clear path to its next likely scale.**
 
 ## For a new system or a change to its boundaries

@@ -1,5 +1,7 @@
 # Prevent Repeat Mistakes
 
+Use when: a consequential or recurring mistake needs prevention.
+
 **Make the next correct action easier. Measure progress by fewer repeat failures and less rework.**
 
 ## Retrieve prior decisions
