@@ -38,7 +38,20 @@ parts = read(skill).split("---\n", 2)
 require(len(parts) == 3 and not parts[0], "Missing skill frontmatter")
 for field in ("name: engineering-review", "disable-model-invocation: true"):
     require(field in parts[1].splitlines(), f"Missing {field}")
-require(re.search(r"^description: \S", parts[1], re.M), "Missing description")
+# The shipped manual review uses a flat, single-line metadata subset.
+# Expanding this set requires an explicit review of the kit's contract.
+seen = set()
+for line in parts[1].splitlines():
+    if not line.strip() or line.startswith("#"):
+        continue
+    field = re.fullmatch(r"([a-z-]+): \S.*", line)
+    require(field, "Expected flat review metadata")
+    key = field[1]
+    require(key in {"name", "description", "argument-hint", "disable-model-invocation"},
+            f"Unexpected review metadata: {key}")
+    require(key not in seen, f"Duplicate review metadata: {key}")
+    seen.add(key)
+require("description" in seen, "Missing description")
 require("$ARGUMENTS" in parts[2], "Missing review input")
 
 for path in [root / "README.md", root / "CONTRIBUTING.md", root / "CLAUDE.md",
