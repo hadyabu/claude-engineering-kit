@@ -26,10 +26,13 @@ files = sorted(lessons.rglob("*.md"))
 require(files, "No lessons found")
 for path in files:
     require(path.resolve().is_relative_to(lessons), f"Outside lessons: {path}")
-    header = read(path).splitlines()[:3]
+    lines = read(path).splitlines()
+    header = lines[:3]
     require(header and re.fullmatch(r"# \S.*", header[0]), f"Missing lesson title: {path}")
     first = next((line for line in header[1:] if line.strip()), "")
-    count = sum(line.lstrip().startswith("Use when:") for line in header[1:])
+    # Only the checker looks past line 3 for an adjacent duplicate.
+    end = 3 if len(header) > 1 and header[1].strip() else 4
+    count = sum(line.lstrip().startswith("Use when:") for line in lines[1:end])
     require(count == 1 and re.fullmatch(r"Use when: \S.*", first),
             f"Expected one Use when: line after the title (optional blank line): {path}")
     require(path.name not in workflow, f"Hardcoded lesson: {path.name}")

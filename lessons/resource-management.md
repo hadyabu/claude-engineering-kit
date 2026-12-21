@@ -6,7 +6,7 @@ Use when: allocating, reusing or retiring compute, storage, jobs or services.
 
 - Reconcile interrupted runs. Reuse only with isolation. Label persistent resources and children with project, task, owner, purpose, ID/path and retirement condition. Omit secrets.
 - Classify disposable, reusable and persistent resources. Bound storage, lifetime and cost of caches, logs, captures and services. Plan evidence retention.
-- Check host/device load, power, memory and free space for peak copies, transfers and recovery.
+- Only for heavy work, check host/device load, power, memory and free space for peak copies, transfers and recovery.
 
 ## Bound work
 
@@ -24,7 +24,7 @@ Use when: allocating, reusing or retiring compute, storage, jobs or services.
 ## Every exit, including cancellation and partial setup
 
 - Restore settings. Release only authorized resources in reverse dependency order with native tools. Preserve original errors. Report cleanup failures. Test interruption.
-- Check children and recurring costs. Compare free space on the same volume before and after. Separate logical, allocated and recovered space. Count shared layers, clones and nested paths once.
+- Check children and recurring costs. Only for material storage changes or cleanup, compare free space on the same volume before and after. Distinguish logical, allocated and recovered space. Count shared layers, clones and nested paths once.
 - Log only exceptions with owner, reason and review date.
 
 [Docker volumes](https://docs.docker.com/engine/storage/volumes/) · [Cache limits](https://docs.docker.com/build/cache/garbage-collection/) · [Git worktrees](https://git-scm.com/docs/git-worktree) · [GitHub artifact retention](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts)
