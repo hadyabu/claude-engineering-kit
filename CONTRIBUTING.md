@@ -1,6 +1,6 @@
 # Contributing
 
-Start with a recurring decision or a costly mistake. Improve the nearest lesson first. Add a new Markdown file under `lessons/` only for a distinct topic. Give it one title, a one-line `Use when:` trigger after the title, a practical decision rule and a small example or verification step. Cite primary sources for technical claims. Keep private incidents, credentials and machine paths out of examples.
+Start with a recurring decision or a costly mistake. Improve the nearest lesson first. Add a new Markdown file under `lessons/` only for a distinct topic. Give it one title, a single `Use when:` trigger on line 2 or after a blank line on line 3, a practical decision rule and a small example or verification step. Cite primary sources for technical claims. Keep private incidents, credentials and machine paths out of examples.
 
 Keep the root workflow independent of lesson filenames. Review instruction changes like code. They influence future tasks. Never add automatic execution, permission grants or commands that upload project data.
 

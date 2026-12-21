@@ -64,7 +64,7 @@ The workflow asks Claude to trace the retry, reproduce the duplicate safely, and
 | How do we check it without exhausting machines or budgets? | [Resources](lessons/resource-management.md) · [CI](lessons/continuous-integration.md) |
 | What would prevent a meaningful repeat failure? | [Learning](lessons/learning-from-mistakes.md) |
 
-Add a reviewed Markdown file in your configured lessons folder, including subdirectories. No registration step. Put a short `Use when:` line immediately below the title. Claude can select relevant lessons without loading every file in full.
+Add a reviewed Markdown file in your configured lessons folder, including subdirectories. No registration step. After the title, add one short `Use when:` line. A blank line between them is optional. Claude can select relevant lessons without loading every file in full.
 
 Discovery and read-only review are instructions to the model. They rely on file access and do not enforce permissions. Use host controls, required checks and human approvals for enforcement. See Claude Code’s [memory](https://code.claude.com/docs/en/memory) and [skills](https://code.claude.com/docs/en/skills) documentation.
 
